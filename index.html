@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>หอมกลิ่นข้าว | หน้าหลัก</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Sarabun&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:'Sarabun',sans-serif;
+ background:
+  linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)),
+  url("หน้าหลัก.jpg");
+ background-size:cover;
+ animation:fadeIn 1s ease;
+}
+
+/* ===== NAV ===== */
+nav{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ padding:20px;
+ background:rgba(255,255,255,.85);
+ position:sticky;
+ top:0;
+ backdrop-filter:blur(10px);
+}
+nav a{
+ text-decoration:none;
+ color:#333;
+ font-weight:bold;
+ position:relative;
+}
+nav a::after{
+ content:'';
+ position:absolute;
+ left:0;bottom:-5px;
+ width:0;height:2px;
+ background:#b68d40;
+ transition:.4s;
+}
+nav a:hover::after{width:100%}
+
+button{
+ border:none;
+ padding:7px 15px;
+ border-radius:20px;
+ cursor:pointer;
+}
+.reserve-btn{background:#b68d40;color:#fff}
+
+/* ===== HERO ===== */
+.hero{
+ text-align:center;
+ padding:90px 20px;
+}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:52px;
+ color:#b68d40;
+}
+.hero p{
+ font-size:18px;
+ margin-top:20px;
+ max-width:700px;
+ margin-inline:auto;
+ color:#555;
+}
+
+/* ===== CONTENT ===== */
+.section{
+ max-width:1000px;
+ margin:40px auto;
+ background:rgba(255,255,255,.9);
+ padding:45px;
+ border-radius:30px;
+ animation:slideUp 1s ease;
+}
+.section h2{
+ color:#b68d40;
+ margin-bottom:15px;
+}
+.section img{
+ width:100%;
+ border-radius:25px;
+ margin:25px 0;
+ transition:.6s;
+}
+.section img:hover{
+ transform:scale(1.03);
+ box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+/* ===== MODAL ===== */
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.5);
+}
+.modal-content{
+ background:#fff;
+ width:420px;
+ margin:120px auto;
+ padding:30px;
+ border-radius:25px;
+ animation:slideUp .5s ease;
+}
+.modal-content input{
+ width:100%;
+ padding:10px;
+ margin-bottom:12px;
+ border-radius:12px;
+ border:1px solid #ccc;
+}
+.modal-content button{
+ width:100%;
+ background:#b68d40;
+ color:#fff;
+ padding:10px;
+ border-radius:15px;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <a href="index.html">หน้าหลัก</a>
+ <a href="thai-food.html">อาหารไทย</a>
+ <a href="food-culture.html">วัฒนธรรมอาหาร</a>
+ <a href="food-tradition.html">อาหารกับประเพณี</a>
+ <button class="reserve-btn" onclick="openReserve()">จองโต๊ะ</button>
+</nav>
+
+<section class="hero">
+ <h1>หอมกลิ่นข้าว</h1>
+ <p>
+ ร้านอาหารไทยที่ถ่ายทอดเสน่ห์ของข้าว เครื่องเทศ และวัฒนธรรมไทย
+ ผ่านรสชาติที่ประณีตและบรรยากาศอันอบอุ่น
+ </p>
+</section>
+
+<section class="section">
+ <h2>ความหมายของอาหารไทย</h2>
+ <img src="หน้าหลัก.jpg">
+ <p>
+ อาหารไทยไม่ใช่เพียงการบริโภคเพื่อความอิ่มท้อง
+ แต่เป็นการถ่ายทอดภูมิปัญญา ความเชื่อ และวิถีชีวิตของคนไทย
+ ตั้งแต่การเลือกวัตถุดิบ การปรุงรส ไปจนถึงการจัดสำรับอาหาร
+ </p>
+ <p>
+ ข้าวถือเป็นหัวใจหลักของอาหารไทย
+ เปรียบเสมือนสัญลักษณ์ของความอุดมสมบูรณ์
+ และความผูกพันของครอบครัวไทยในทุกมื้ออาหาร
+ </p>
+</section>
+
+<div class="modal" id="reserveModal">
+ <div class="modal-content">
+  <h2>จองโต๊ะ</h2>
+  <input placeholder="ชื่อผู้จอง">
+  <input placeholder="เบอร์โทร">
+  <input type="date">
+  <input type="time">
+  <input type="number" placeholder="จำนวนคน">
+  <button onclick="closeReserve()">ยืนยัน</button>
+ </div>
+</div>
+
+<script>
+function openReserve(){
+ document.getElementById("reserveModal").style.display="block";
+}
+function closeReserve(){
+ document.getElementById("reserveModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
